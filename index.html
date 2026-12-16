@@ -178,12 +178,11 @@ background:var(--ink);color:#fff;border-radius:20px;padding:10px 10px 10px 22px;
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
-<div class="logo">Direct<b>Order</b></div><span class="app-tag">CUSTOMER APP · DEMO</span>
-<nav class="apps-nav"><a href="https://mdnurdeen.github.io/order-customer-app/" class="on">🍽️ Customer</a><a href="https://mdnurdeen.github.io/order-restaurant-app/" class="">👨‍🍳 Restaurant</a><a href="https://mdnurdeen.github.io/delivery-dispatch-app/" class="">🛵 Dispatch</a><a href="https://mdnurdeen.github.io/delivery-driver-app/" class="">🚗 Driver</a></nav>
+<div class="logo">Punjabi<b>Kitchen</b></div><span class="app-tag">ORDER DIRECT · DEMO</span>
 </div></header>
 <main id="app"></main>
 <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap">
-<span>Customer app — one of four separate apps. Demo only: sample data, no real orders or payments. Open the other apps in tabs of the same browser and orders flow between them live.</span>
+<span>Demo only — sample data, no real orders or payments.</span>
 <button class="link-btn" onclick="resetDemo()">Reset demo data</button></div></footer>
 <div class="toast" id="toast"></div>
 <script>
@@ -264,7 +263,7 @@ function placeOrder(){const t=totals();if(!t.lines.length)return;
   items:t.lines.map(([mid,q])=>({id:mid,qty:q})),subtotal:+t.sub.toFixed(2),deliveryFee:t.fee,tip:t.tip,tax:t.tax,
   total:+t.total.toFixed(2),status:"new",createdAt:Date.now(),driverId:null,driverPay:null,via:null,sentMode:null});
  cart={};lastOrderId=id;sheetOpen=false;save();
- toast(`Order #${id} placed — open the Restaurant app to see it arrive`)}
+ toast(`Order #${id} placed — the restaurant has it`)}
 function viewCustomer(){const t=totals();
  const last=state.orders.find(o=>o.id===lastOrderId);
  const steps=["new","preparing","ready","handed_off","picked_up","delivered"];
@@ -354,7 +353,7 @@ function viewRestaurant(){
     <div><h3>⚡ Auto-send: ${state.autoSend?"ON":"OFF"}</h3><p>${state.autoSend?"Delivery orders go across <strong>automatically when you accept</strong> — purple ⚡ AUTO-SENT badge.":"Send each order yourself with <strong>✋ Send to delivery co.</strong> — grey ✋ SENT MANUALLY badge."}</p></div></div>
   </div>
   <div class="board">
-   ${col("🔔 New",colNew,"No new orders.<br>Place one in the Customer app.")}
+   ${col("🔔 New",colNew,"No new orders right now.")}
    ${col("🍳 Preparing",colPrep,"Nothing in the kitchen.")}
    ${col("🛵 Out for delivery",colOut,"Nothing out yet.")}
   </div>
@@ -366,7 +365,7 @@ function offerJob(id){const o=state.orders.find(x=>x.id===id);
  const pay=parseFloat(($("#pay-"+id)||{}).value);const driverId=($("#drv-"+id)||{}).value;
  if(isNaN(pay)||pay<0||pay>o.deliveryFee){toast("Driver pay must be between $0 and the delivery fee");return}
  setStatus(id,"offered",{driverId,driverPay:+pay.toFixed(2)});
- toast(`Job offered to ${driverName(driverId)} — open the Driver app`)}
+ toast(`Job offered to ${driverName(driverId)}`)}
 function splitHtml(o,pay){const keep=Math.max(0,o.deliveryFee-pay);
  const pct=o.deliveryFee?Math.round(pay/o.deliveryFee*100):0;
  return `<div class="split">
@@ -412,7 +411,7 @@ function viewDispatch(){
    <text x="120" y="285" fill="#7aa7cc">Bedford Basin</text></g></svg></div>
   <div class="two-col"><div>
    <h2 style="margin-bottom:14px">Job board</h2>
-   ${waiting.length?waiting.map(waitCard).join(""):`<div class="empty"><span class="big">🛵</span>No jobs waiting.<br>Send a delivery order from the Restaurant app.</div>`}
+   ${waiting.length?waiting.map(waitCard).join(""):`<div class="empty"><span class="big">🛵</span>No jobs waiting right now.</div>`}
    ${active.map(o=>ocard(o,`<span class="o-meta">Driver <strong>${esc(driverName(o.driverId))}</strong> · Pay ${money(o.driverPay||0)} + tip ${money(o.tip)} · Company keeps ${money(o.deliveryFee-(o.driverPay||0))}</span>`)).join("")}
    ${delivered.length?`<h2 style="margin:24px 0 14px">Delivered</h2>${delivered.map(o=>ocard(o,`<span class="o-meta">${esc(driverName(o.driverId))} earned ${money((o.driverPay||0)+o.tip)} · Company kept ${money(o.deliveryFee-(o.driverPay||0))}</span>`)).join("")}`:""}
   </div><div>
@@ -473,7 +472,7 @@ function viewDriver(){
     +active.map(o=>jobCard(o,o.status==="driver_accepted"
      ?`<button class="btn btn-brand btn-block" style="height:56px" onclick="setStatus('${o.id}','picked_up')">Picked up from restaurant</button>`
      :`<button class="btn btn-green btn-block" style="height:56px" onclick="setStatus('${o.id}','delivered')">Delivered ✓</button>`)).join("")
-    +(!offers.length&&!active.length?`<div class="empty" style="margin-top:16px"><span class="big">🛵</span>No offers for ${esc(me.name)} right now.<br>Offer a job from the Dispatch app.</div>`:"")}
+    +(!offers.length&&!active.length?`<div class="empty" style="margin-top:16px"><span class="big">🛵</span>No offers for ${esc(me.name)} right now.</div>`:"")}
   ${done.length?`<h2 style="margin:26px 0 14px">Completed</h2>${done.map(o=>ocard(o,`<span class="o-meta">You earned <strong>${money((o.driverPay||0)+o.tip)}</strong></span>`)).join("")}`:""}
  </div></div>`}
 render();
