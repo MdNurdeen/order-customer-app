@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Punjabi Kitchen — Order Direct</title>
+<meta name="description" content="Order direct from Punjabi Kitchen, Halifax. No platform commission.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141210;--ink2:#57534e;--muted:#8a8378;--line:#eae4da;--bg:#f7f3ec;--card:#fff;
+--brand:#e4571e;--brand-d:#c2410c;--brand-soft:#fff1e8;--green:#12805c;--green-soft:#e6f4ee;
+--amber:#b45309;--amber-soft:#fdf3e0;--blue:#2563eb;--blue-soft:#eaf0fe;--purple:#7c3aed;--purple-soft:#f1eafd;
+--red:#dc2626;--red-soft:#fdecec;--r:16px;--r-lg:22px;
+--sh:0 1px 2px rgba(40,25,10,.05),0 10px 30px rgba(40,25,10,.07);
+--sh-lg:0 4px 10px rgba(40,25,10,.08),0 24px 50px rgba(40,25,10,.16)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:none;font-weight:700;transition:transform .12s,filter .12s,background .12s}
+button:hover:not(:disabled){filter:brightness(1.06)}button:active:not(:disabled){transform:scale(.985)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:14px;font-size:.95rem}
+.btn-brand{background:linear-gradient(135deg,#f06a2a,var(--brand-d));color:#fff;box-shadow:0 8px 20px rgba(228,87,30,.3)}
+.btn-green{background:linear-gradient(135deg,#17a06f,var(--green));color:#fff;box-shadow:0 8px 20px rgba(18,128,92,.28)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn-soft{background:var(--brand-soft);color:var(--brand-d)}
+.btn-block{width:100%}
+input,select{font:inherit;height:50px;padding:0 16px;border:1.5px solid var(--line);border-radius:14px;background:#fff;width:100%;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(228,87,30,.14)}
+label{font-size:.74rem;font-weight:800;color:var(--muted);display:block;margin:16px 0 7px;text-transform:uppercase;letter-spacing:.07em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.logo{font-weight:900;font-size:1.22rem;letter-spacing:-.03em}.logo b{color:var(--brand)}
+.app-tag{font-size:.68rem;font-weight:900;letter-spacing:.09em;padding:5px 11px;border-radius:99px;background:var(--ink);color:#fff}
+.apps-nav{margin-left:auto;display:flex;gap:4px;background:#f1eadf;padding:4px;border-radius:99px}
+.apps-nav a{text-decoration:none;color:var(--ink2);font-weight:700;font-size:.86rem;padding:8px 15px;border-radius:99px;white-space:nowrap}
+.apps-nav a.on{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+main{padding:26px 0 110px}
+h1{font-size:2rem;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+h2{font-size:1.35rem;font-weight:850;letter-spacing:-.02em}
+h3{font-size:1.02rem;font-weight:800}
+.sub{color:var(--ink2);margin-top:6px;max-width:720px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.7rem;font-weight:900;letter-spacing:.05em;padding:5px 11px;border-radius:99px}
+.p-new{background:var(--red-soft);color:var(--red)}.p-prep{background:var(--amber-soft);color:var(--amber)}
+.p-ready{background:var(--green-soft);color:var(--green)}.p-disp{background:var(--blue-soft);color:var(--blue)}
+.p-done{background:#f0ebe2;color:var(--ink2)}.p-type{background:var(--brand-soft);color:var(--brand-d)}
+.p-auto{background:var(--purple);color:#fff}.p-manual{background:#e9e4d8;color:#57534e}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.p-new .dot{animation:pulse 1.3s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(220,38,38,.45)}70%{box-shadow:0 0 0 7px rgba(220,38,38,0)}100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:22px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px;box-shadow:var(--sh)}
+.stat .n{font-size:1.7rem;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.stat .l{color:var(--muted);font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+.switch{position:relative;width:58px;height:32px;flex:none;display:inline-block}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.track{position:absolute;inset:0;background:#ddd3c2;border-radius:99px;transition:.2s;cursor:pointer}
+.track:before{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:var(--sh)}
+.switch input:checked+.track{background:var(--green)}
+.switch input:checked+.track:before{transform:translateX(26px)}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:#fff;padding:14px 24px;border-radius:16px;font-weight:700;box-shadow:var(--sh-lg);transition:.3s;z-index:90;max-width:92vw;text-align:center;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.empty{text-align:center;color:var(--muted);padding:52px 24px;background:#fff;border:1.5px dashed #ddd3c2;border-radius:var(--r-lg);font-weight:600}
+.empty .big{font-size:2.4rem;display:block;margin-bottom:10px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:.86rem}
+.link-btn{background:none;color:var(--brand-d);font-weight:800;padding:0}
+/* customer */
+.hero{position:relative;border-radius:28px;overflow:hidden;color:#fff;box-shadow:var(--sh-lg);
+background:radial-gradient(640px 340px at 92% -20%,rgba(251,191,36,.55),transparent 60%),radial-gradient(480px 300px at -8% 115%,rgba(240,106,42,.65),transparent 60%),linear-gradient(118deg,#241006,#7c2d12 52%,#c2410c)}
+.hero-in{position:relative;z-index:2;padding:46px 44px;max-width:640px}
+.hero .kicker{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);padding:6px 14px;border-radius:99px;font-size:.72rem;font-weight:900;letter-spacing:.1em;margin-bottom:18px}
+.hero h1{font-size:3rem}
+.hero p{opacity:.92;margin-top:12px;font-size:1.05rem}
+.hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}
+.hero-meta span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:8px 15px;border-radius:99px;font-size:.86rem;font-weight:750}
+.hero-art{position:absolute;right:36px;bottom:22px;display:flex;gap:14px;z-index:1}
+.hero-art div{width:118px;height:118px;border-radius:30px;display:grid;place-items:center;font-size:3.6rem;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(6px);transform:rotate(-5deg)}
+.hero-art div:nth-child(2){transform:rotate(5deg) translateY(18px)}
+.cats{display:flex;gap:9px;overflow-x:auto;padding:22px 2px 6px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;height:44px;padding:0 20px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-weight:800;color:var(--ink2)}
+.cat.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;margin-top:16px}
+.dish{display:flex;gap:16px;padding:16px;align-items:stretch}
+.dish-thumb{width:104px;flex:none;border-radius:18px;display:grid;place-items:center;font-size:3rem;position:relative}
+.dish-thumb .bdg{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.94);color:var(--brand-d);font-size:.6rem;font-weight:900;letter-spacing:.05em;padding:3px 8px;border-radius:99px}
+.dish-body{flex:1;display:flex;flex-direction:column;min-width:0}
+.dish-body p{color:var(--ink2);font-size:.89rem;margin-top:3px;flex:1}
+.dish-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.price{font-weight:900;font-size:1.08rem}
+.add-btn{height:40px;padding:0 20px;border-radius:99px;background:var(--ink);color:#fff;font-size:.9rem}
+.qty{display:flex;align-items:center;gap:12px;background:var(--brand-soft);border-radius:99px;padding:4px}
+.qty button{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--brand-d);font-size:1.1rem;box-shadow:var(--sh);display:grid;place-items:center}
+.cartbar{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:60;width:min(560px,calc(100vw - 32px));
+background:var(--ink);color:#fff;border-radius:20px;padding:10px 10px 10px 22px;display:flex;align-items:center;gap:14px;box-shadow:var(--sh-lg)}
+.cartbar .cb-n{font-weight:900}.cartbar .cb-s{color:rgba(255,255,255,.65);font-size:.84rem}
+.cartbar button{margin-left:auto;height:52px;padding:0 26px;border-radius:15px;background:linear-gradient(135deg,#f06a2a,var(--brand-d));color:#fff;font-size:1rem}
+.sheet-bg{position:fixed;inset:0;background:rgba(20,14,8,.55);backdrop-filter:blur(4px);z-index:70;display:none;align-items:flex-end;justify-content:center}
+.sheet-bg.open{display:flex}
+.sheet{background:#fff;width:min(600px,100vw);max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:14px 26px 30px;animation:up .28s ease}
+@keyframes up{from{transform:translateY(60px);opacity:.4}to{transform:none;opacity:1}}
+.grab{width:46px;height:5px;border-radius:99px;background:#e3dacb;margin:4px auto 18px}
+.seg{display:flex;background:#f1eadf;border-radius:15px;padding:4px;gap:4px}
+.seg button{flex:1;height:46px;border-radius:12px;background:transparent;color:var(--ink2)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:44px;padding:0 20px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:800}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.96rem}
+.totals{margin-top:12px}.totals div{display:flex;justify-content:space-between;padding:4px 0;color:var(--ink2)}
+.totals .grand{font-weight:900;font-size:1.18rem;color:var(--ink);border-top:1.5px solid var(--line);margin-top:10px;padding-top:13px}
+.track-card{margin-top:20px;padding:22px 24px}
+.steps{display:flex;align-items:flex-start;margin-top:18px}
+.step{flex:1;text-align:center;position:relative;font-size:.76rem;font-weight:800;color:var(--muted)}
+.step:before{content:"";display:block;width:30px;height:30px;margin:0 auto 7px;border-radius:50%;background:#f0ebe2;border:2px solid var(--line);position:relative;z-index:1}
+.step.done{color:var(--green)}.step.done:before{background:var(--green);border-color:var(--green);box-shadow:inset 0 0 0 5px #fff}
+.step:not(:last-child):after{content:"";position:absolute;top:15px;left:calc(50% + 18px);right:calc(-50% + 18px);height:3px;background:var(--line);border-radius:99px}
+.step.done:not(:last-child):after{background:var(--green)}
+/* ops (restaurant/dispatch) */
+.page-head{display:flex;gap:18px;align-items:center}
+.page-icon{width:62px;height:62px;flex:none;border-radius:20px;display:grid;place-items:center;font-size:1.9rem;box-shadow:var(--sh)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start;margin-top:8px}
+.col{background:#f1eadf;border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;min-height:220px}
+.col h3{display:flex;align-items:center;gap:9px;padding:4px 6px 14px;font-size:.92rem;text-transform:uppercase;letter-spacing:.06em}
+.col .cnt{background:var(--ink);color:#fff;border-radius:99px;min-width:26px;height:26px;display:grid;place-items:center;font-size:.8rem;padding:0 7px}
+.ocard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--sh);margin-bottom:12px}
+.ocard.new{border:2px solid #f3b8b8;box-shadow:0 0 0 4px rgba(220,38,38,.08),var(--sh)}
+.o-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.o-id{font-weight:900;font-size:1.05rem}
+.o-time{margin-left:auto;color:var(--muted);font-size:.83rem;font-weight:700}
+.o-items{font-weight:700;margin-top:11px}
+.o-meta{color:var(--ink2);font-size:.89rem;margin-top:5px}
+.o-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.o-actions .btn{flex:1;min-width:130px}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.set-card{display:flex;gap:16px;align-items:flex-start;padding:20px 22px}
+.set-card p{color:var(--ink2);font-size:.92rem;margin-top:4px}
+.split{background:#fdfaf4;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:14px}
+.split .row{display:flex;justify-content:space-between;padding:4px 0;font-size:.95rem}
+.splitbar{display:flex;height:16px;border-radius:99px;overflow:hidden;margin:13px 0 8px;background:#eee5d5}
+.splitbar i{display:block;height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;font-weight:750;color:var(--ink2)}
+.legend i{width:11px;height:11px;border-radius:4px;display:inline-block;margin-right:6px}
+.map-card{overflow:hidden}
+.map-svg{display:block;width:100%;height:300px}
+.driver-row{display:flex;align-items:center;gap:13px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.driver-row:last-child{border-bottom:none}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;flex:none}
+.two-col{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start;margin-top:16px}
+/* driver */
+.phone{max-width:520px;margin:0 auto}
+.online-card{display:flex;align-items:center;gap:16px;padding:20px 22px}
+.offer{overflow:hidden;margin-top:16px}
+.offer-top{background:linear-gradient(125deg,#0d3b2e,#12805c);color:#fff;padding:24px}
+.offer-top .pay{font-size:2.6rem;font-weight:900;letter-spacing:-.03em;line-height:1}
+.offer-body{padding:20px 22px}
+.leg{display:flex;gap:15px;padding:13px 0}
+.leg .pin{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:1.05rem}
+.leg-line{width:3px;background:var(--line);border-radius:99px;margin-left:18px;height:20px}
+.earn{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
+@media(max-width:900px){.board{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}.settings{grid-template-columns:1fr}.hero-art{display:none}}
+@media(max-width:640px){
+ .topbar-in{padding:10px 14px;flex-wrap:wrap}.apps-nav{order:3;width:100%;margin-left:0}
+ .apps-nav a{flex:1;text-align:center;padding:8px 2px;font-size:.8rem}
+ .wrap{padding:0 14px}main{padding:18px 0 120px}
+ .hero-in{padding:32px 24px}.hero h1{font-size:2.15rem}
+ .menu-grid{grid-template-columns:1fr}.dish-thumb{width:88px;font-size:2.5rem}
+ .stats{grid-template-columns:1fr 1fr}.earn{grid-template-columns:1fr 1fr 1fr;gap:9px}
+ h1{font-size:1.65rem}.sheet{padding:12px 20px 26px}
+ .step{font-size:.66rem}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<div class="logo">Direct<b>Order</b></div><span class="app-tag">CUSTOMER APP · DEMO</span>
+<nav class="apps-nav"><a href="https://mdnurdeen.github.io/order-customer-app/" class="on">🍽️ Customer</a><a href="https://mdnurdeen.github.io/order-restaurant-app/" class="">👨‍🍳 Restaurant</a><a href="https://mdnurdeen.github.io/delivery-dispatch-app/" class="">🛵 Dispatch</a><a href="https://mdnurdeen.github.io/delivery-driver-app/" class="">🚗 Driver</a></nav>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap">
+<span>Customer app — one of four separate apps. Demo only: sample data, no real orders or payments. Open the other apps in tabs of the same browser and orders flow between them live.</span>
+<button class="link-btn" onclick="resetDemo()">Reset demo data</button></div></footer>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const KEY="directorder-apps-v2";
+const MENU=[
+ {id:"butter-chicken",cat:"Mains",name:"Butter Chicken",desc:"Creamy tomato makhani, tandoori chicken, kasuri methi.",price:17.99,emoji:"🍛",badge:"BESTSELLER",tile:"linear-gradient(140deg,#ffe8d2,#ffb37a)"},
+ {id:"paneer",cat:"Mains",name:"Paneer Tikka Masala",desc:"Charred paneer in spiced tomato-onion gravy.",price:15.99,emoji:"🧀",badge:"VEGETARIAN",tile:"linear-gradient(140deg,#fff3c4,#f7d774)"},
+ {id:"biryani",cat:"Mains",name:"Chicken Biryani",desc:"Layered basmati, saffron, mirchi ka salan & raita.",price:16.49,emoji:"🍚",badge:"CHEF'S SPECIAL",tile:"linear-gradient(140deg,#ffe0d6,#ff9d8a)"},
+ {id:"dal",cat:"Mains",name:"Dal Makhani",desc:"Black lentils simmered overnight, butter & cream.",price:13.99,emoji:"🥣",badge:"VEGETARIAN",tile:"linear-gradient(140deg,#fdeec9,#f2c14e)"},
+ {id:"tandoori",cat:"Mains",name:"Tandoori Chicken (half)",desc:"Overnight marinade, clay-oven roasted, mint chutney.",price:18.99,emoji:"🍗",badge:"CLAY OVEN",tile:"linear-gradient(140deg,#ffd9d2,#f2785c)"},
+ {id:"samosa",cat:"Starters",name:"Punjabi Samosa (2 pc)",desc:"Crisp pastry, spiced potato & peas, tamarind chutney.",price:6.99,emoji:"🥟",badge:"STREET STYLE",tile:"linear-gradient(140deg,#ffe8d2,#ffb37a)"},
+ {id:"pakora",cat:"Starters",name:"Onion Pakora",desc:"Golden fritters, green chutney, chaat masala.",price:7.49,emoji:"🧅",badge:"CRISPY",tile:"linear-gradient(140deg,#fff3c4,#f7d774)"},
+ {id:"naan",cat:"Breads",name:"Garlic Naan",desc:"Tandoor-baked, garlic butter, coriander.",price:4.49,emoji:"🫓",badge:"FRESH TANDOOR",tile:"linear-gradient(140deg,#fdf6d8,#f2e394)"},
+ {id:"roti",cat:"Breads",name:"Tandoori Roti",desc:"Whole-wheat, blistered in the clay oven.",price:3.49,emoji:"🍞",badge:"",tile:"linear-gradient(140deg,#fdeec9,#e8b96a)"},
+ {id:"gulab",cat:"Desserts",name:"Gulab Jamun (4 pc)",desc:"Warm milk dumplings, rose-cardamom syrup.",price:6.49,emoji:"🍮",badge:"SWEET",tile:"linear-gradient(140deg,#ffe0ee,#f7a8c9)"},
+ {id:"lassi",cat:"Desserts",name:"Mango Lassi",desc:"Alphonso mango, creamy yogurt, cardamom.",price:5.99,emoji:"🥭",badge:"",tile:"linear-gradient(140deg,#fff0c9,#ffc46b)"},
+];
+const DRIVERS=[
+ {id:"d1",name:"Gurpreet S.",vehicle:"Toyota Corolla",rating:4.9,color:"#12805c",area:"Bedford"},
+ {id:"d2",name:"Ahmed R.",vehicle:"Honda Civic",rating:4.8,color:"#2563eb",area:"Halifax"},
+ {id:"d3",name:"Simran K.",vehicle:"Hyundai Elantra",rating:5.0,color:"#7c3aed",area:"Sackville"},
+];
+function seed(){const now=Date.now();return{connected:true,autoSend:false,seq:105,orders:[
+ {id:"A-101",customer:"Harpreet",phone:"902-555-0141",type:"delivery",address:"128 Bedford Hwy, Halifax",distanceKm:4.2,items:[{id:"butter-chicken",qty:2},{id:"naan",qty:2}],subtotal:44.94,deliveryFee:6.19,tip:6.74,tax:6.74,total:64.61,status:"new",createdAt:now-4*60000,driverId:null,driverPay:null,via:null,sentMode:null},
+ {id:"A-102",customer:"Emily",phone:"902-555-0117",type:"pickup",address:"",distanceKm:0,items:[{id:"biryani",qty:1},{id:"samosa",qty:1}],subtotal:23.48,deliveryFee:0,tip:0,tax:3.52,total:27.00,status:"preparing",createdAt:now-11*60000,driverId:null,driverPay:null,via:null,sentMode:null},
+ {id:"A-103",customer:"Rajinder",phone:"902-555-0193",type:"delivery",address:"45 Sackville Dr, Lower Sackville",distanceKm:6.8,items:[{id:"tandoori",qty:1},{id:"dal",qty:1},{id:"naan",qty:3}],subtotal:46.45,deliveryFee:9.27,tip:6.97,tax:6.97,total:69.66,status:"handed_off",createdAt:now-19*60000,driverId:null,driverPay:null,via:"delivery-company",sentMode:"manual"},
+ {id:"A-104",customer:"Simran",phone:"902-555-0128",type:"delivery",address:"77 Larry Uteck Blvd, Halifax",distanceKm:5.1,items:[{id:"paneer",qty:1},{id:"naan",qty:2},{id:"lassi",qty:2}],subtotal:36.95,deliveryFee:7.40,tip:5.54,tax:5.54,total:55.43,status:"offered",createdAt:now-7*60000,driverId:"d1",driverPay:5.90,via:"delivery-company",sentMode:"auto"},
+]}}
+let state=load();
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}const s=seed();try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}return s}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}try{window.__bc&&window.__bc.postMessage("s")}catch(e){}render()}
+window.addEventListener("storage",e=>{if(e.key===KEY){state=load();render()}});
+try{const bc=new BroadcastChannel("directorder-sync");bc.onmessage=()=>{state=load();render()};window.__bc=bc}catch(e){}
+setInterval(()=>{try{const r=localStorage.getItem(KEY);if(r&&r!==JSON.stringify(state)){state=JSON.parse(r);render()}}catch(e){}},2000);
+function resetDemo(){state=seed();cart={};save();toast("Demo data reset")}
+const $=s=>document.querySelector(s);
+const money=n=>"$"+Number(n).toFixed(2);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const itemName=id=>(MENU.find(m=>m.id===id)||{}).name||id;
+const driverName=id=>(DRIVERS.find(d=>d.id===id)||{}).name||"—";
+const ago=t=>{const m=Math.max(1,Math.round((Date.now()-t)/60000));return m+" min ago"};
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),3400)}
+const STATUS={new:["NEW ORDER","p-new"],preparing:["PREPARING","p-prep"],ready:["READY","p-ready"],handed_off:["AT DELIVERY CO.","p-disp"],offered:["OFFERED TO DRIVER","p-disp"],driver_accepted:["DRIVER ACCEPTED","p-disp"],picked_up:["ON THE WAY","p-disp"],own_driver:["OWN DRIVER","p-prep"],delivered:["DELIVERED","p-done"],completed:["COMPLETED","p-done"]};
+const stag=o=>{const[l,c]=STATUS[o.status]||[o.status,"p-done"];return `<span class="pill ${c}"><span class="dot"></span>${l}</span>`};
+const sentTag=o=>o.sentMode==="auto"?'<span class="pill p-auto">⚡ AUTO-SENT</span>':o.sentMode==="manual"?'<span class="pill p-manual">✋ SENT MANUALLY</span>':"";
+const items=o=>o.items.map(i=>`${i.qty} × ${esc(itemName(i.id))}`).join(" · ");
+function ocard(o,actions="",extra=""){return `<div class="ocard ${o.status==="new"?"new":""}">
+ <div class="o-head"><span class="o-id">#${o.id}</span>${stag(o)}<span class="pill p-type">${o.type==="delivery"?"🛵 DELIVERY":"🥡 PICKUP"}</span>${sentTag(o)}<span class="o-time">${ago(o.createdAt)}</span></div>
+ <div class="o-items">${items(o)}</div>
+ <div class="o-meta"><strong>${esc(o.customer)}</strong> · ${esc(o.phone)}${o.type==="delivery"?` · ${esc(o.address)} · ${o.distanceKm} km`:""}</div>
+ <div class="o-meta">Food ${money(o.subtotal)}${o.type==="delivery"?` · Fee ${money(o.deliveryFee)} · Tip ${money(o.tip)}`:""} · Tax ${money(o.tax)} · <strong>Total ${money(o.total)}</strong></div>
+ ${extra}${actions?`<div class="o-actions">${actions}</div>`:""}</div>`}
+function setStatus(id,status,patch={}){const o=state.orders.find(x=>x.id===id);if(!o)return;Object.assign(o,patch,{status});save()}
+function render(){viewCustomer()}
+
+/* CUSTOMER */
+let cart={},fulfil="delivery",distanceKm=4,tipPct=15,cat="All",sheetOpen=false,lastOrderId=null;
+function totals(){const lines=Object.entries(cart).filter(([,q])=>q>0);
+ const sub=lines.reduce((s,[id,q])=>s+MENU.find(m=>m.id===id).price*q,0);
+ const fee=fulfil==="delivery"&&sub>0?Math.round((3.99+Math.max(0,distanceKm-2)*1.10)*100)/100:0;
+ const tip=fulfil==="delivery"?Math.round(sub*tipPct)/100:0;
+ const tax=Math.round(sub*0.15*100)/100;
+ return{lines,sub,fee,tip,tax,total:sub+fee+tip+tax,count:lines.reduce((s,[,q])=>s+q,0)}}
+function qty(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);render()}
+function setCat(c){cat=c;render()}
+function openSheet(){sheetOpen=true;render()}
+function closeSheet(){sheetOpen=false;render()}
+function setFulfil(f){fulfil=f;render()}
+function setTip(p){tipPct=p;render()}
+function setDistance(v){distanceKm=parseFloat(v);render()}
+function placeOrder(){const t=totals();if(!t.lines.length)return;
+ const name=($("#c-name")||{}).value?.trim()||"Guest";
+ const phone=($("#c-phone")||{}).value?.trim()||"902-555-0100";
+ const address=fulfil==="delivery"?((($("#c-address")||{}).value||"").trim()||"123 Demo Street, Halifax"):"";
+ const id="A-"+(state.seq++);
+ state.orders.unshift({id,customer:name,phone,type:fulfil,address,distanceKm:fulfil==="delivery"?distanceKm:0,
+  items:t.lines.map(([mid,q])=>({id:mid,qty:q})),subtotal:+t.sub.toFixed(2),deliveryFee:t.fee,tip:t.tip,tax:t.tax,
+  total:+t.total.toFixed(2),status:"new",createdAt:Date.now(),driverId:null,driverPay:null,via:null,sentMode:null});
+ cart={};lastOrderId=id;sheetOpen=false;save();
+ toast(`Order #${id} placed — open the Restaurant app to see it arrive`)}
+function viewCustomer(){const t=totals();
+ const last=state.orders.find(o=>o.id===lastOrderId);
+ const steps=["new","preparing","ready","handed_off","picked_up","delivered"];
+ const labels={new:"Placed",preparing:"Preparing",ready:"Ready",handed_off:"Delivery co.",picked_up:"On the way",delivered:"Delivered"};
+ const mapped=last?({offered:"handed_off",driver_accepted:"handed_off",own_driver:"picked_up",completed:"delivered"})[last.status]||last.status:null;
+ const cur=last?Math.max(0,steps.indexOf(mapped)):-1;
+ const cats=["All",...new Set(MENU.map(m=>m.cat))];
+ const shown=MENU.filter(m=>cat==="All"||m.cat===cat);
+ $("#app").innerHTML=`<div class="wrap">
+  <section class="hero"><div class="hero-in">
+   <span class="kicker">ORDER DIRECT · $0 COMMISSION</span>
+   <h1>Punjabi Kitchen</h1>
+   <p>Halifax's tandoor house, ordering from our own page. We keep the full amount — no 25% platform cut — and a local delivery company brings it to your door.</p>
+   <div class="hero-meta"><span>★ 4.9 · 1,240 reviews</span><span>🛵 25–35 min</span><span>🥡 Pickup in 15 min</span><span>📍 Bedford Hwy</span></div>
+  </div><div class="hero-art"><div>🍛</div><div>🫓</div></div></section>
+  ${last?`<div class="card track-card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3>Your order #${last.id}</h3>${stag(last)}</div>
+   <div class="steps">${steps.map((s,i)=>`<div class="step ${i<=cur?"done":""}">${labels[s]}</div>`).join("")}</div>
+   <div class="o-meta" style="margin-top:14px">${items(last)} · Total ${money(last.total)}</div></div>`:""}
+  <div class="cats">${cats.map(c=>`<button class="cat ${cat===c?"on":""}" onclick="setCat('${c}')">${c}</button>`).join("")}</div>
+  <div class="menu-grid">${shown.map(m=>`<div class="card dish">
+    <div class="dish-thumb" style="background:${m.tile}">${m.badge?`<span class="bdg">${m.badge}</span>`:""}${m.emoji}</div>
+    <div class="dish-body"><h3>${m.name}</h3><p>${m.desc}</p>
+     <div class="dish-foot"><span class="price">${money(m.price)}</span>
+     ${cart[m.id]?`<span class="qty"><button onclick="qty('${m.id}',-1)">−</button><strong>${cart[m.id]}</strong><button onclick="qty('${m.id}',1)">+</button></span>`
+       :`<button class="add-btn" onclick="qty('${m.id}',1)">Add +</button>`}
+     </div></div></div>`).join("")}</div>
+ </div>
+ ${t.count?`<div class="cartbar"><div><div class="cb-n">${t.count} item${t.count>1?"s":""} · ${money(t.sub)}</div><div class="cb-s">Taxes & delivery at checkout</div></div>
+   <button onclick="openSheet()">View cart →</button></div>`:""}
+ <div class="sheet-bg ${sheetOpen?"open":""}" onclick="if(event.target===this)closeSheet()"><div class="sheet">
+   <div class="grab"></div><h2>Checkout</h2><p class="sub">Punjabi Kitchen · Halifax · Demo checkout, no payment taken.</p>
+   <label>Pickup or delivery?</label>
+   <div class="seg"><button class="${fulfil==="pickup"?"on":""}" onclick="setFulfil('pickup')">🥡 Pickup</button>
+   <button class="${fulfil==="delivery"?"on":""}" onclick="setFulfil('delivery')">🛵 Delivery</button></div>
+   <div style="margin-top:14px">${t.lines.length?t.lines.map(([id,q])=>`<div class="line"><span>${q} × ${esc(itemName(id))}</span><strong>${money(MENU.find(m=>m.id===id).price*q)}</strong></div>`).join(""):'<p class="o-meta">Cart is empty.</p>'}</div>
+   ${fulfil==="delivery"?`<label>Distance from restaurant</label>
+   <select onchange="setDistance(this.value)">${[2,4,6,8,12].map(d=>`<option value="${d}" ${d===distanceKm?"selected":""}>${d} km — delivery fee ${money(3.99+Math.max(0,d-2)*1.10)}</option>`).join("")}</select>
+   <label>Tip for the driver — 100% goes to the driver</label>
+   <div class="chips">${[0,10,15,20].map(p=>`<button class="chip ${tipPct===p?"on":""}" onclick="setTip(${p})">${p}%</button>`).join("")}</div>
+   <label>Delivery address</label><input id="c-address" placeholder="123 Demo Street, Halifax">`:""}
+   <label>Your name</label><input id="c-name" placeholder="Your name">
+   <label>Phone</label><input id="c-phone" placeholder="902-555-0100">
+   <div class="totals"><div><span>Subtotal</span><span>${money(t.sub)}</span></div>
+   ${fulfil==="delivery"?`<div><span>Delivery fee</span><span>${money(t.fee)}</span></div><div><span>Driver tip</span><span>${money(t.tip)}</span></div>`:""}
+   <div><span>Tax (15% HST)</span><span>${money(t.tax)}</span></div>
+   <div class="grand"><span>Total</span><span>${money(t.total)}</span></div></div>
+   <button class="btn btn-brand btn-block" style="height:56px;margin-top:18px;font-size:1.02rem" ${t.lines.length?"":"disabled"} onclick="placeOrder()">Place order · ${money(t.total)}</button>
+ </div></div>`}
+
+/* RESTAURANT */
+function toggleConnection(el){state.connected=el.checked;save();toast(state.connected?"Connected to the delivery company":"Disconnected — handoff is off")}
+function toggleAutoSend(el){state.autoSend=el.checked;save();toast(state.autoSend?"Auto-send ON":"Auto-send OFF — send manually")}
+function acceptOrder(id){const o=state.orders.find(x=>x.id===id);if(!o)return;
+ if(o.type==="delivery"&&state.autoSend&&state.connected){Object.assign(o,{status:"handed_off",via:"delivery-company",sentMode:"auto"});save();toast(`#${id} accepted & ⚡ auto-sent to delivery company`)}
+ else{o.status="preparing";save();toast(o.type==="delivery"&&state.autoSend&&!state.connected?`#${id} accepted — auto-send blocked, connection OFF`:`#${id} accepted`)}}
+function sendToDelivery(id){setStatus(id,"handed_off",{via:"delivery-company",sentMode:"manual"});toast(`#${id} sent to the delivery company`)}
+function viewRestaurant(){
+ const colNew=state.orders.filter(o=>o.status==="new");
+ const colPrep=state.orders.filter(o=>["preparing","ready"].includes(o.status));
+ const colOut=state.orders.filter(o=>["handed_off","offered","driver_accepted","picked_up","own_driver"].includes(o.status));
+ const done=state.orders.filter(o=>["delivered","completed"].includes(o.status));
+ const revenue=state.orders.reduce((s,o)=>s+o.subtotal,0);
+ const act=o=>{
+  if(o.status==="new")return `<button class="btn btn-brand" onclick="acceptOrder('${o.id}')">✓ Accept order</button>`;
+  if(o.status==="preparing")return `<button class="btn btn-green" onclick="setStatus('${o.id}','ready')">Mark ready</button>
+   ${o.type==="delivery"?`<button class="btn btn-soft" ${state.connected?"":"disabled"} onclick="sendToDelivery('${o.id}')">✋ Send to delivery co.</button>`:""}`;
+  if(o.status==="ready"&&o.type==="pickup")return `<button class="btn btn-dark" onclick="setStatus('${o.id}','completed')">Picked up ✓</button>`;
+  if(o.status==="ready")return `<button class="btn btn-ghost" onclick="setStatus('${o.id}','own_driver',{via:'own-driver'})">Our own driver</button>
+   <button class="btn btn-brand" ${state.connected?"":"disabled"} onclick="sendToDelivery('${o.id}')">✋ Send to delivery co.</button>`;
+  if(o.status==="own_driver")return `<button class="btn btn-green" onclick="setStatus('${o.id}','delivered')">Delivered ✓</button>`;
+  return `<span class="o-meta">With delivery company${o.driverId?` · <strong>${esc(driverName(o.driverId))}</strong>`:""} — they handle driver & payment.</span>`};
+ const col=(title,list,empty)=>`<div class="col"><h3>${title}<span class="cnt">${list.length}</span></h3>
+  ${list.length?list.map(o=>ocard(o,act(o))).join(""):`<div class="empty" style="padding:34px 16px">${empty}</div>`}</div>`;
+ $("#app").innerHTML=`<div class="wrap">
+  <div class="page-head"><div class="page-icon" style="background:linear-gradient(140deg,#ffe8d2,#ffb37a)">👨‍🍳</div>
+   <div><h1>Restaurant</h1><p class="sub">Punjabi Kitchen order screen. Your software, your customers, no commission. Delivery is your choice: own driver or the connected delivery company.</p></div></div>
+  <div class="stats">
+   <div class="stat"><div class="n">${colNew.length}</div><div class="l">New orders</div></div>
+   <div class="stat"><div class="n">${colPrep.length+colOut.length}</div><div class="l">In progress</div></div>
+   <div class="stat"><div class="n">${money(revenue)}</div><div class="l">Food sales (demo)</div></div>
+   <div class="stat"><div class="n" style="color:var(--green)">${money(revenue*0.25)}</div><div class="l">Saved vs 25% commission</div></div>
+  </div>
+  <div class="settings">
+   <div class="card set-card"><label class="switch"><input type="checkbox" ${state.connected?"checked":""} onchange="toggleConnection(this)"><span class="track"></span></label>
+    <div><h3>Delivery company connection: ${state.connected?"ON":"OFF"}</h3><p>Separate company, separate software. This permission lets delivery orders flow across. Off = handoff stops, use your own driver.</p></div></div>
+   <div class="card set-card"><label class="switch"><input type="checkbox" ${state.autoSend?"checked":""} onchange="toggleAutoSend(this)"><span class="track"></span></label>
+    <div><h3>⚡ Auto-send: ${state.autoSend?"ON":"OFF"}</h3><p>${state.autoSend?"Delivery orders go across <strong>automatically when you accept</strong> — purple ⚡ AUTO-SENT badge.":"Send each order yourself with <strong>✋ Send to delivery co.</strong> — grey ✋ SENT MANUALLY badge."}</p></div></div>
+  </div>
+  <div class="board">
+   ${col("🔔 New",colNew,"No new orders.<br>Place one in the Customer app.")}
+   ${col("🍳 Preparing",colPrep,"Nothing in the kitchen.")}
+   ${col("🛵 Out for delivery",colOut,"Nothing out yet.")}
+  </div>
+  ${done.length?`<h2 style="margin:28px 0 14px">Completed</h2>${done.map(o=>ocard(o)).join("")}`:""}
+ </div>`}
+
+/* DISPATCH */
+function offerJob(id){const o=state.orders.find(x=>x.id===id);
+ const pay=parseFloat(($("#pay-"+id)||{}).value);const driverId=($("#drv-"+id)||{}).value;
+ if(isNaN(pay)||pay<0||pay>o.deliveryFee){toast("Driver pay must be between $0 and the delivery fee");return}
+ setStatus(id,"offered",{driverId,driverPay:+pay.toFixed(2)});
+ toast(`Job offered to ${driverName(driverId)} — open the Driver app`)}
+function splitHtml(o,pay){const keep=Math.max(0,o.deliveryFee-pay);
+ const pct=o.deliveryFee?Math.round(pay/o.deliveryFee*100):0;
+ return `<div class="split">
+  <div class="row"><span>Delivery fee charged</span><strong>${money(o.deliveryFee)}</strong></div>
+  <div class="row"><span>Tip — 100% to driver</span><strong>${money(o.tip)}</strong></div>
+  <div class="splitbar"><i style="width:${pct}%;background:var(--green)"></i><i style="width:${100-pct}%;background:#f0b429"></i></div>
+  <div class="legend"><span><i style="background:var(--green)"></i>Driver ${money(pay)}</span><span><i style="background:#f0b429"></i>Company keeps ${money(keep)}</span></div></div>`}
+function viewDispatch(){
+ const waiting=state.orders.filter(o=>o.status==="handed_off");
+ const active=state.orders.filter(o=>["offered","driver_accepted","picked_up"].includes(o.status));
+ const delivered=state.orders.filter(o=>o.status==="delivered"&&o.via==="delivery-company");
+ const keep=delivered.reduce((s,o)=>s+(o.deliveryFee-(o.driverPay||0)),0);
+ const waitCard=o=>{const sug=Math.max(0,o.deliveryFee-1.50);
+  return ocard(o,`<button class="btn btn-brand" onclick="offerJob('${o.id}')">Offer job →</button>`,
+  `<div id="split-${o.id}">${splitHtml(o,sug)}</div>
+   <label>Pay driver from the fee</label>
+   <input id="pay-${o.id}" type="number" step="0.25" min="0" max="${o.deliveryFee}" value="${sug.toFixed(2)}"
+    oninput="document.getElementById('split-${o.id}').innerHTML=splitHtml(state.orders.find(x=>x.id==='${o.id}'),parseFloat(this.value||0))">
+   <label>Choose driver</label>
+   <select id="drv-${o.id}">${DRIVERS.map(d=>`<option value="${d.id}">${d.name} · ${d.vehicle} · ★ ${d.rating} · ${d.area}</option>`).join("")}</select>`)};
+ $("#app").innerHTML=`<div class="wrap">
+  <div class="page-head"><div class="page-icon" style="background:linear-gradient(140deg,#dbeafe,#93c5fd)">🛵</div>
+   <div><h1>Dispatch</h1><p class="sub">Local Delivery Co. — a separate company. Restaurants send orders across with fee & tip charged. You set driver pay and offer the job; drivers are your employees.</p></div></div>
+  <div class="stats">
+   <div class="stat"><div class="n">${waiting.length}</div><div class="l">Waiting for driver</div></div>
+   <div class="stat"><div class="n">${active.length}</div><div class="l">In progress</div></div>
+   <div class="stat"><div class="n">${delivered.length}</div><div class="l">Delivered</div></div>
+   <div class="stat"><div class="n" style="color:var(--green)">${money(keep)}</div><div class="l">Company kept (demo)</div></div>
+  </div>
+  <div class="card map-card"><svg class="map-svg" viewBox="0 0 900 300" preserveAspectRatio="xMidYMid slice" aria-label="Demo map of Halifax delivery area">
+   <rect width="900" height="300" fill="#eef3ea"/>
+   <path d="M0 210 C200 180 320 240 520 205 C700 175 800 215 900 195 L900 300 L0 300 Z" fill="#cfe3f5"/>
+   ${[40,110,180].map(y=>`<path d="M0 ${y} H900" stroke="#fff" stroke-width="14"/>`).join("")}
+   ${[120,300,480,660,800].map(x=>`<path d="M${x} 0 V300" stroke="#fff" stroke-width="14"/>`).join("")}
+   <path d="M60 260 C260 150 420 190 600 110 C720 60 820 80 880 40" stroke="#f5c04e" stroke-width="10" fill="none" stroke-linecap="round"/>
+   <g font-family="Inter,sans-serif" font-size="14" font-weight="800">
+   <circle cx="300" cy="180" r="17" fill="#e4571e"/><text x="300" y="186" text-anchor="middle" fill="#fff">🍛</text>
+   <text x="300" y="222" text-anchor="middle" fill="#57534e">Punjabi Kitchen</text>
+   <circle cx="600" cy="110" r="15" fill="#12805c"/><text x="600" y="116" text-anchor="middle" fill="#fff">🛵</text>
+   <circle cx="760" cy="70" r="13" fill="#2563eb"/><text x="760" y="76" text-anchor="middle" fill="#fff">📍</text>
+   <text x="760" y="105" text-anchor="middle" fill="#57534e">Customer</text>
+   <text x="90" y="60" fill="#8a8378">BEDFORD</text><text x="700" y="160" fill="#8a8378">HALIFAX</text>
+   <text x="120" y="285" fill="#7aa7cc">Bedford Basin</text></g></svg></div>
+  <div class="two-col"><div>
+   <h2 style="margin-bottom:14px">Job board</h2>
+   ${waiting.length?waiting.map(waitCard).join(""):`<div class="empty"><span class="big">🛵</span>No jobs waiting.<br>Send a delivery order from the Restaurant app.</div>`}
+   ${active.map(o=>ocard(o,`<span class="o-meta">Driver <strong>${esc(driverName(o.driverId))}</strong> · Pay ${money(o.driverPay||0)} + tip ${money(o.tip)} · Company keeps ${money(o.deliveryFee-(o.driverPay||0))}</span>`)).join("")}
+   ${delivered.length?`<h2 style="margin:24px 0 14px">Delivered</h2>${delivered.map(o=>ocard(o,`<span class="o-meta">${esc(driverName(o.driverId))} earned ${money((o.driverPay||0)+o.tip)} · Company kept ${money(o.deliveryFee-(o.driverPay||0))}</span>`)).join("")}`:""}
+  </div><div>
+   <h2 style="margin-bottom:14px">Drivers</h2>
+   <div class="card">${DRIVERS.map(d=>{const busy=active.some(o=>o.driverId===d.id);
+    const done=delivered.filter(o=>o.driverId===d.id).length;
+    return `<div class="driver-row"><span class="avatar" style="background:${d.color}">${d.name[0]}</span>
+     <div style="flex:1"><strong>${d.name}</strong><div class="o-meta">${d.vehicle} · ★ ${d.rating} · ${d.area}</div></div>
+     <span class="pill ${busy?"p-prep":"p-ready"}">${busy?"ON A JOB":"AVAILABLE"}</span></div>`}).join("")}</div>
+   <div class="card" style="padding:20px 22px;margin-top:14px"><h3>How the money splits</h3>
+    <p class="o-meta" style="margin-top:6px">Customer pays delivery fee + tip. Tip is 100% the driver's. You pay the driver from the fee and keep the rest — that's the delivery company's margin.</p></div>
+  </div></div>
+ </div>`}
+
+/* DRIVER */
+let currentDriver="d1",online=true;
+function setDriver(id){currentDriver=id;render()}
+function toggleOnline(el){online=el.checked;render();toast(online?"You're online — offers can reach you":"You're offline")}
+function viewDriver(){
+ const me=DRIVERS.find(d=>d.id===currentDriver);
+ const offers=state.orders.filter(o=>o.status==="offered"&&o.driverId===currentDriver);
+ const active=state.orders.filter(o=>["driver_accepted","picked_up"].includes(o.status)&&o.driverId===currentDriver);
+ const done=state.orders.filter(o=>o.status==="delivered"&&o.driverId===currentDriver);
+ const earnings=done.reduce((s,o)=>s+(o.driverPay||0)+o.tip,0);
+ const jobCard=(o,actions)=>`<div class="card offer">
+  <div class="offer-top"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+   <div><div style="opacity:.85;font-weight:800;font-size:.78rem;letter-spacing:.08em">YOU EARN</div>
+   <div class="pay">${money((o.driverPay||0)+o.tip)}</div>
+   <div style="opacity:.9;margin-top:6px">Pay ${money(o.driverPay||0)} + tip ${money(o.tip)} · ${o.distanceKm} km</div></div>
+   ${stag(o)}</div></div>
+  <div class="offer-body">
+   <div class="leg"><span class="pin" style="background:var(--brand-soft)">🍛</span>
+    <div><strong>Pickup — Punjabi Kitchen</strong><div class="o-meta">Bedford Hwy, Halifax · Order #${o.id}</div>
+    <div class="o-meta">${items(o)}</div></div></div>
+   <div class="leg-line"></div>
+   <div class="leg"><span class="pin" style="background:var(--green-soft)">📍</span>
+    <div><strong>Drop off — ${esc(o.customer)}</strong><div class="o-meta">${esc(o.address)}</div>
+    <div class="o-meta">${esc(o.phone)} · Total ${money(o.total)} (already paid)</div></div></div>
+   <div class="o-actions">${actions}</div>
+  </div></div>`;
+ $("#app").innerHTML=`<div class="wrap"><div class="phone">
+  <div class="page-head"><div class="page-icon" style="background:linear-gradient(140deg,#d9f2e4,#8fd8b6)">🚗</div>
+   <div><h1>Driver</h1><p class="sub">Local Delivery Co. driver app. See pay + tip before you accept.</p></div></div>
+  <div class="chips" style="margin-top:20px">${DRIVERS.map(d=>`<button class="chip ${d.id===currentDriver?"on":""}" onclick="setDriver('${d.id}')">${d.name} · ★ ${d.rating}</button>`).join("")}</div>
+  <div class="card online-card" style="margin-top:14px">
+   <span class="avatar" style="background:${me.color};width:54px;height:54px;font-size:1.2rem">${me.name[0]}</span>
+   <div style="flex:1"><h3>${me.name}</h3><div class="o-meta">${me.vehicle} · ${me.area} · ${online?"🟢 Online":"⚪ Offline"}</div></div>
+   <label class="switch"><input type="checkbox" ${online?"checked":""} onchange="toggleOnline(this)"><span class="track"></span></label>
+  </div>
+  <div class="earn">
+   <div class="stat"><div class="n">${money(earnings)}</div><div class="l">Earnings</div></div>
+   <div class="stat"><div class="n">${done.length}</div><div class="l">Deliveries</div></div>
+   <div class="stat"><div class="n">${offers.length}</div><div class="l">New offers</div></div>
+  </div>
+  ${!online?`<div class="empty" style="margin-top:16px"><span class="big">🌙</span>You're offline.<br>Turn online to receive offers.</div>`
+   :offers.map(o=>jobCard(o,`<button class="btn btn-green" style="height:56px" onclick="setStatus('${o.id}','driver_accepted')">Accept · ${money((o.driverPay||0)+o.tip)}</button>
+     <button class="btn btn-ghost" style="height:56px" onclick="setStatus('${o.id}','handed_off',{driverId:null,driverPay:null})">Decline</button>`)).join("")
+    +active.map(o=>jobCard(o,o.status==="driver_accepted"
+     ?`<button class="btn btn-brand btn-block" style="height:56px" onclick="setStatus('${o.id}','picked_up')">Picked up from restaurant</button>`
+     :`<button class="btn btn-green btn-block" style="height:56px" onclick="setStatus('${o.id}','delivered')">Delivered ✓</button>`)).join("")
+    +(!offers.length&&!active.length?`<div class="empty" style="margin-top:16px"><span class="big">🛵</span>No offers for ${esc(me.name)} right now.<br>Offer a job from the Dispatch app.</div>`:"")}
+  ${done.length?`<h2 style="margin:26px 0 14px">Completed</h2>${done.map(o=>ocard(o,`<span class="o-meta">You earned <strong>${money((o.driverPay||0)+o.tip)}</strong></span>`)).join("")}`:""}
+ </div></div>`}
+render();
+</script>
+</body>
+</html>
